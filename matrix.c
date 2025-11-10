@@ -2,6 +2,25 @@
 #include <stdlib.h>
 #include <time.h>
 
+// populating matrices
+void populate_matrix(int rows, int columns, int matrix[rows][columns]) {
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < columns; j++) {
+            matrix[i][j] = rand() % 10;
+        }
+    }
+}
+
+// displaying matrices
+void display_matrix(int rows, int columns, int matrix[rows][columns]) {
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < columns; j++) {
+            printf("%4d", matrix[i][j]);
+        }
+        printf("\n");
+    }
+}
+
 int main()
 {
     // initializing matrix variables
@@ -22,38 +41,20 @@ int main()
     srand(time(NULL));
 
     // populating matrix A:
-    for (int i = 0; i < rows_A; i++) {
-        for (int j = 0; j < columns_A; j++) {
-            data_A[i][j] = rand() % 10;
-        }
-    }
+    populate_matrix(rows_A, columns_A, data_A);
 
     // printing matrix A
     printf("Matrix A is of size %d by %d\n", rows_A, columns_A);
-    for (int i = 0; i < rows_A; i++) {
-        for (int j = 0; j < columns_A; j++) {
-            printf("%d ", data_A[i][j]);
-        }
-        printf("\n");
-    }
+    display_matrix(rows_A, columns_A, data_A);
 
     printf("\n\n");
 
     //populating matrix B
-    for (int i = 0; i < rows_B; i++) {
-        for (int j = 0; j < columns_B; j++) {
-            data_B[i][j] = rand() % 10;
-        }
-    }
+    populate_matrix(rows_B, columns_B, data_B);
 
     // displaying matrix B
     printf("Matrix B is of size %d by %d\n", rows_B, columns_B);
-    for (int i = 0; i < rows_B; i++) {
-        for (int j = 0; j < columns_B; j++) {
-            printf("%d ", data_B[i][j]);
-        }
-        printf("\n");
-    }
+    display_matrix(rows_B, columns_B, data_B);
 
     printf("\n\n");
 
@@ -86,12 +87,7 @@ int main()
 
     // displaying results
     printf("resultant matrix is of size %d by %d\n", columns_A, rows_B);
-    for (int i = 0; i < rows_A; i++) {
-        for (int j = 0; j < columns_B; j++) {
-            printf("%5d", result[i][j]);
-        }
-        printf("\n");
-    }
+    display_matrix(rows_A, columns_B, result);
 
     printf("\n");
 
